@@ -294,6 +294,21 @@ footer{border-top:1px solid var(--line);padding:40px 0;font-size:.86rem;color:va
   <input type="text" name="page" />
   <textarea name="transcript"></textarea>
 </form>
+<!-- Hidden schema so Netlify's build-time parser picks up the t100-hire form.
+     The live submission happens from the form inside #hire-t100 below. -->
+<form name="t100-hire" data-netlify="true" netlify-honeypot="bot-field" hidden>
+  <input type="text" name="name" />
+  <input type="tel" name="phone" />
+  <input type="email" name="email" />
+  <input type="text" name="business" />
+  <input type="text" name="location" />
+  <input type="text" name="crop" />
+  <input type="text" name="dates-from" />
+  <input type="text" name="dates-to" />
+  <input type="text" name="repl" />
+  <textarea name="message"></textarea>
+  <input type="text" name="bot-field" />
+</form>
 <!-- Google Tag Manager (noscript) — TODO: replace GTM-5DFLDMG9 with your real container ID -->
 <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-5DFLDMG9"
 height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
@@ -304,7 +319,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   <div class="wrap nav">
     <a class="brand" href="#top"><img class="logo" src="assets/images/efr-logo.png" alt="Elk Fish Robotics"></a>
     <nav class="nav-links">
-      <a href="#specs">The drone</a><a href="#features">Features</a><a href="#proof">In the field</a><a href="/faq">FAQ</a>
+      <a href="#specs">The drone</a><a href="#features">Features</a><a href="#proof">In the field</a><a href="#hire-t100">Hire a T100</a><a href="/faq">FAQ</a>
     </nav>
     <div class="nav-cta">
       <a class="nav-phone" href="tel:+61861107423">(08) 6110 7423</a>
@@ -481,6 +496,75 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   </div>
 </section>
 
+<!-- HIRE A T100 -->
+<section class="waitlist dark" id="hire-t100">
+  <div class="wrap">
+    <div class="sec-head reveal" style="text-align:left;margin-left:0">
+      <span class="eyebrow" style="color:var(--on-dark-soft)">New &middot; T100 hire</span>
+      <h2 style="margin-top:14px">Hire a T100 for your spray window.</h2>
+    </div>
+    <div class="wl-grid">
+      <div class="reveal">
+        <p class="lead" style="color:var(--on-dark-soft);max-width:440px">Need more capacity for a short season? Hire a DJI Agras T100 by the week from our Fremantle team.</p>
+        <p style="margin-top:22px;color:var(--on-dark-soft);font-size:.96rem;max-width:460px;line-height:1.55">Operators need a Remote Pilot Licence with the right Agras endorsement and chemical application certification. Bond and hire terms apply.</p>
+        <div class="hero-actions" style="margin-top:28px">
+          <a class="btn btn-dark btn-arrow" href="#hire-t100-form" style="background:#fff;color:var(--ink)">Enquire about hire</a>
+          <a class="btn btn-light" href="tel:+61861107423" style="background:transparent;color:var(--on-dark);border-color:var(--line-d)">Call us</a>
+        </div>
+        <p style="margin-top:28px"><img src="assets/images/frank-customer-t100.jpg" alt="Elk Fish delivering a DJI Agras T100 to a customer on a WA farm" style="max-width:100%;border-radius:14px;display:block"></p>
+      </div>
+      <div class="reveal">
+        <div class="wl-card">
+          <div class="h"><h3>Hire the T100</h3></div>
+          <p class="sub">By the week, picked up from Fremantle or delivered to your property.</p>
+          <!-- TODO: once a starting weekly rate is confirmed with Frank, replace the line below with e.g.
+                    <p class="wl-price">From $X <span class="wl-price-note">per week, inc GST</span></p>
+               and move the "on enquiry" line into the sub copy above, or delete it. -->
+          <p class="wl-price" style="font-size:1.1rem;font-weight:700;letter-spacing:-.015em">Weekly rates on enquiry</p>
+          <ul class="wl-includes">
+            <li>DJI Agras T100 aircraft</li>
+            <li>Spraying system</li>
+            <li>C12000 charger</li>
+            <!-- TODO: confirm battery count with Frank; add "x N" once known -->
+            <li>DB2160 batteries</li>
+            <li>Pickup from Fremantle or delivery by arrangement</li>
+          </ul>
+          <!-- Netlify Forms - submissions appear in Netlify dashboard. Email notifications: Netlify > Forms > t100-hire > Form notifications. -->
+          <form id="hire-t100-form" name="t100-hire" method="POST" action="/?t100-hire-success=1" data-netlify="true" netlify-honeypot="bot-field" novalidate>
+            <input type="hidden" name="form-name" value="t100-hire">
+            <p style="display:none"><input name="bot-field"></p>
+            <input class="field" type="text" name="name" placeholder="Full name" aria-label="Full name" required>
+            <input class="field" type="tel" name="phone" placeholder="Phone number" aria-label="Phone number" required>
+            <input class="field" type="email" name="email" placeholder="Email" aria-label="Email" required>
+            <input class="field" type="text" name="business" placeholder="Farm or business name" aria-label="Farm or business name">
+            <input class="field" type="text" name="location" placeholder="Location / nearest town" aria-label="Location or nearest town">
+            <input class="field" type="text" name="crop" placeholder="Crop and approx hectares" aria-label="Crop and approximate hectares">
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px">
+              <input class="field" type="date" name="dates-from" aria-label="Dates needed, from" style="margin-bottom:0">
+              <input class="field" type="date" name="dates-to" aria-label="Dates needed, to" style="margin-bottom:0">
+            </div>
+            <p style="font-size:.76rem;color:var(--muted);margin:4px 0 10px;letter-spacing:.02em">Dates needed (from / to)</p>
+            <select class="field" name="repl" aria-label="Do you hold an RePL with Agras endorsement?" style="background:#fff">
+              <option value="">RePL with Agras endorsement?</option>
+              <option value="Yes">Yes</option>
+              <option value="No">No</option>
+              <option value="Not sure">Not sure</option>
+            </select>
+            <textarea class="field" name="message" rows="3" placeholder="Anything else to tell us (optional)" aria-label="Message"></textarea>
+            <button class="btn btn-dark btn-arrow" type="submit">Send enquiry</button>
+            <p class="form-error" id="hire-form-error">Something went wrong. Please call us on (08) 6110 7423.</p>
+          </form>
+          <div class="form-success" id="hire-form-success">
+            <p style="font-size:1.1rem;font-weight:700;margin-bottom:6px">Enquiry received.</p>
+            <p style="font-size:.9rem;color:var(--muted);font-weight:400">We'll be in touch shortly to confirm dates and sort out the bond.</p>
+          </div>
+          <p class="fine">Prefer to talk first? Call (08) 6110 7423.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
 <!-- WHY US -->
 <section class="whyus-sec">
   <div class="wrap">
@@ -619,6 +703,44 @@ document.querySelectorAll('.tvid[data-video]').forEach(function(t){
     window.dataLayer = window.dataLayer || [];
     window.dataLayer.push({ event: 'order_submit' });
   }
+})();
+
+/* T100 hire form - same Netlify-redirect pattern as the preorder form.
+   Netlify captures the POST, redirects to /?t100-hire-success=1, this
+   shows the inline success state and pushes the GA4 event. Email
+   notifications: Netlify > Forms > t100-hire > Form notifications. */
+(function() {
+  if (window.location.search.indexOf('t100-hire-success=1') !== -1) {
+    var form = document.getElementById('hire-t100-form');
+    var successEl = document.getElementById('hire-form-success');
+    if (form) form.style.display = 'none';
+    if (successEl) successEl.style.display = 'block';
+    var section = document.getElementById('hire-t100');
+    if (section) section.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    window.dataLayer = window.dataLayer || [];
+    window.dataLayer.push({ event: 't100_hire_enquiry' });
+  }
+})();
+
+(function() {
+  var form = document.getElementById('hire-t100-form');
+  if (!form) return;
+  form.addEventListener('submit', function(e) {
+    var name = form.elements['name'].value.trim();
+    var phone = form.elements['phone'].value.trim();
+    var email = form.elements['email'].value.trim();
+    var errEl = document.getElementById('hire-form-error');
+    if (!name || !phone || !email) {
+      e.preventDefault();
+      errEl.textContent = 'Please fill in your name, phone and email.';
+      errEl.style.display = 'block';
+      return;
+    }
+    errEl.style.display = 'none';
+    var btn = form.querySelector('button[type=submit]');
+    if (btn) { btn.disabled = true; btn.textContent = 'Sending...'; }
+    /* form submits naturally - Netlify captures it server-side */
+  });
 })();
 
 document.getElementById('preorder-form').addEventListener('submit', function(e) {
